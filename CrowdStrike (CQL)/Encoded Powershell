@@ -1,0 +1,5 @@
+#event_simpleName=ProcessRollup2 ImageFileName=/\\(powershell|pwsh)\.exe$/i
+| replace("\\^", with="", field=CommandLine, as=cmd)
+| cmd=/\s[-\/]e(c|nc?[a-z]*)?\s+(?<b64>[A-Za-z0-9+\/=]{16,})/i
+| decoded := base64Decode(b64, charset="UTF-16LE")
+| decoded != "*$nestedCmds = [System.Collections.ArrayList]::new()*" | process.command_line != "*UwBlAHQALQBMAG8AYwBhAHQAaQBvAG4AIAAnAEMAOgBcACcA*"
