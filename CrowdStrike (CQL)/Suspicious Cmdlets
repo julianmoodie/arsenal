@@ -1,5 +1,1 @@
- ("*-nop -w*" AND "*-ExecutionPolicy Bypass*") OR "*red add*" OR "*Invoke-Expression*" OR "*Invoke-WebRequest*" OR "*| bash*" OR "*eval *" OR "*iwr *"| "event_platform" != Mac 
- | Ngsiem.properties != "*https://web-eta-weld-10.vercel.app*" | @rawstring != "*https://slackb.com/error*" | @rawstring != "*https://platform.lekkercapital.com/login*" | @rawstring != "* https://web-eta-weld-10.vercel.app*" | @rawstring != "*Vendor.EventName*" | @rawstring != "*claude*" | @rawstring != "*cursor*"
-| TargetFileName != "*Splashtop*" | TargetFileName != "*Aerospace*"
-| Vendor.FilePath != "*Splashtop*" | Vendor.FilePath != "*Aerospace-agents*"
-| Vendor.name != ScriptFileWrittenInfoV2
+| CommandLine=/\\(-nop|regsvr32|wscript|cscript|invoke|certutil|http|bitsadmin|installutil)\.exe|-nop -w.*-ExecutionPolicy Bypass|Invoke-Expression|Invoke-WebRequest|\| bash|iwr |\| sh\b|\biex\b|Invoke-RestMethod|DownloadString|DownloadFile|Net\.WebClient|Start-BitsTransfer|bitsadmin.*\/transfer|certutil.*-urlcache|certutil.*-decode|(-w hidden|-WindowStyle Hidden).*(-ep bypass|-ExecutionPolicy Bypass)|(-ep bypass|-ExecutionPolicy Bypass).*(-w hidden|-WindowStyle Hidden)|AmsiUtils|amsiInitFailed|Set-MpPreference|Add-MpPreference|Reflection\.Assembly\]::Load|Clear-EventLog|wevtutil cl|delete shadows|shadowcopy delete|Invoke-WmiMethod|Enter-PSSession|nltest.*domain_trusts|SharpHound/i
