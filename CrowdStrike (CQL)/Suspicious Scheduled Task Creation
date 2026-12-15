@@ -1,0 +1,4 @@
+#event_simpleName=ScheduledTaskRegistered event_platform=Win | parseXml(TaskXml)
+| CmdLine := format("%s %s", field=[TaskExecCommand, TaskExecArguments])
+| CmdLine=/\\(mshta|rundll32|regsvr32|wscript|cscript|invoke|certutil|http|bitsadmin|installutil)\.exe|\.bat|\.ps1|\.ps1|powershell|cmd/i
+ OR Task.Settings.Hidden=true/i | CmdLine !=/Defender/
