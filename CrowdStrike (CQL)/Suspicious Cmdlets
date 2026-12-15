@@ -1,0 +1,5 @@
+ ("*-nop -w*" AND "*-ExecutionPolicy Bypass*") OR "*red add*" OR "*Invoke-Expression*" OR "*Invoke-WebRequest*" OR "*| bash*" OR "*eval *" OR "*iwr *"| "event_platform" != Mac 
+ | Ngsiem.properties != "*https://web-eta-weld-10.vercel.app*" | @rawstring != "*https://slackb.com/error*" | @rawstring != "*https://platform.lekkercapital.com/login*" | @rawstring != "* https://web-eta-weld-10.vercel.app*" | @rawstring != "*Vendor.EventName*" | @rawstring != "*claude*" | @rawstring != "*cursor*"
+| TargetFileName != "*Splashtop*" | TargetFileName != "*Aerospace*"
+| Vendor.FilePath != "*Splashtop*" | Vendor.FilePath != "*Aerospace-agents*"
+| Vendor.name != ScriptFileWrittenInfoV2
