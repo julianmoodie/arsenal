@@ -1,0 +1,2 @@
+#event_simpleName=NetworkConnect | (RemotePort=445 OR RemotePort=3389 OR RemotePort=5985) OR CommandLine=/psexec/i 
+| table([aid, UserName, ImageFileName, RemoteAddressIP4, RemotePort, CommandLine])
