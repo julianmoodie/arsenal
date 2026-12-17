@@ -1,11 +1,10 @@
 CommandLine=/certutil.*(http|(?!10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.|127\.|169\.254\.|0\.0\.0\.0)\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})/i
 OR ("*-nop -w*" AND "*-ExecutionPolicy Bypass*")
 OR ("*-w hidden*" AND "*-ep bypass*") OR ("*-WindowStyle Hidden*" AND "*-ExecutionPolicy Bypass*")
-OR "*bitsadmin.exe*" OR "*installutil.exe*"
+OR "*bitsadmin.exe*" OR "*installutil.exe*" OR "**osascript -e do shell script*"
 OR "*Invoke-Expression*" OR "*Invoke-WebRequest*" OR "*Invoke-RestMethod*" OR "*Invoke-WmiMethod*"
 OR "* iex *" OR "*iex(*" OR "*iwr *" OR "*| bash*" OR "*| sh *"
 OR "*DownloadString*" OR "*DownloadFile*" OR "*Net.WebClient*" OR "*Start-BitsTransfer*"
 OR "*AmsiUtils*" OR "*amsiInitFailed*" OR "*Set-MpPreference*" OR "*Add-MpPreference*" OR "*Reflection.Assembly]::Load*"
 OR "*Clear-EventLog*" OR "*wevtutil cl*" OR "*delete shadows*" OR "*shadowcopy delete*"
-OR "*Enter-PSSession*" 
-| table([aid, ComputerName, UserName, CommandLine, ParentBaseFileName, file.name])
+OR "*Enter-PSSession*" OR "*nltest*domain_trusts*" OR "*SharpHound*"
